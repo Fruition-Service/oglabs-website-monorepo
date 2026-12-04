@@ -95,8 +95,8 @@ export default function Hero() {
           <SolutionFinder
             label="Solution finder"
             accent="rgb(255, 102, 0)"
-            background="rgb(255, 255, 255)"
-            theme="light"
+            background="transparent"
+            theme="glow"
             aspect="square"
             style={{ height: "100%", width: "100%" }}
           />
