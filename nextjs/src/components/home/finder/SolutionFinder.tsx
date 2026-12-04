@@ -295,6 +295,67 @@ const CSS = `
 /* returning from a solution: redraw the transcript without replaying it */
 .ogsf-still .ogsf-in{animation:none}
 
+/* ---------- glow: the original Framer hero card (dark orange gradient photo, frosted glass) ----------
+   The photo is painted by the host (Hero.module.css .finder); this variant only makes the box
+   transparent and turns every surface into the original's glass: rgba(255,255,255,.24) + blur(10px). */
+.ogsf--glow{
+  --ink:#FFFFFF; --muted:rgba(255,255,255,.8); --faint:rgba(255,255,255,.66);
+  --line:rgba(255,255,255,.18); --soft:rgba(255,255,255,.24); --card:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.24); --glass-dark:rgba(24,10,2,.42);
+  background:transparent;border:0;border-radius:0;gap:12px;
+}
+.ogsf--glow .ogsf-screen{gap:12px}
+.ogsf--glow .ogsf-head,
+.ogsf--glow .ogsf-foot{
+  border:0;border-radius:12px;background:var(--glass);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ogsf--glow .ogsf-head{padding:12px 14px}
+.ogsf--glow .ogsf-title{color:#fff}
+.ogsf--glow .ogsf-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28)}
+.ogsf--glow .ogsf-chat{padding:4px 0}
+.ogsf--glow .ogsf-av{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ogsf--glow .ogsf-bub{
+  background:var(--glass);border-radius:12px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ogsf--glow .ogsf-bub--me{background:var(--accent)}
+.ogsf--glow .ogsf-qr-b{
+  color:#fff;border:0;border-radius:12px;background:var(--glass);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ogsf--glow .ogsf-qr-b:hover{background:rgba(255,255,255,.36)}
+.ogsf--glow .ogsf-qr-b--quiet{background:var(--card);color:var(--muted)}
+.ogsf--glow .ogsf-qr-b--quiet:hover{color:#fff;background:var(--glass)}
+.ogsf--glow .ogsf-qr-b span{opacity:.7}
+.ogsf--glow .ogsf-results{
+  border:0;background:var(--glass-dark);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ogsf--glow .ogsf-item:hover{background:rgba(255,255,255,.12)}
+.ogsf--glow .ogsf-item:hover svg{color:#fff}
+.ogsf--glow .ogsf-back:hover,.ogsf--glow .ogsf-restart:hover{color:#fff}
+/* detail screen: one dark glass panel so long copy stays readable over the bright lower half */
+.ogsf--glow .ogsf-pad{
+  padding:16px;border-radius:12px;background:var(--glass-dark);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ogsf--glow .ogsf-badge{background:var(--glass);color:#fff}
+.ogsf--glow .ogsf-badge--a,.ogsf--glow .ogsf-pn{background:var(--accent);color:#fff}
+.ogsf--glow .ogsf-facts{background:var(--line);border-color:var(--line)}
+.ogsf--glow .ogsf-fact{background:rgba(0,0,0,.18)}
+.ogsf--glow .ogsf-out li::before{background-color:#fff}
+.ogsf--glow .ogsf-input{background:rgba(255,255,255,.92);color:#09090B;border-color:transparent}
+.ogsf--glow .ogsf-input::placeholder{color:#71717A}
+.ogsf--glow .ogsf-field-l{color:#fff}
+.ogsf--glow .ogsf-alert{color:#fff;background:rgba(185,28,28,.6)}
+/* footer sits on the bright end of the gradient, like the original prompt box: dark text */
+.ogsf--glow .ogsf-foot{padding:10px 10px 10px 14px}
+.ogsf--glow .ogsf-foot-t{color:#333}
+.ogsf--glow .ogsf-foot .ogsf-btn{flex:0 0 auto;white-space:nowrap}
+.ogsf--glow .ogsf-btn--ghost{background:var(--accent);color:#fff;box-shadow:none}
+.ogsf--glow .ogsf-btn--ghost:hover{background:var(--accent);opacity:.88}
+
 @media (prefers-reduced-motion:reduce){
   .ogsf *{transition:none!important}
   .ogsf-in,.ogsf-typing i{animation:none!important}
@@ -323,7 +384,7 @@ interface Props {
     successMessage?: string
     accent?: string
     background?: string
-    theme?: "light" | "dark"
+    theme?: "light" | "dark" | "glow"
     aspect?: "square" | "portrait" | "fill"
     style?: CSSProperties
 }
@@ -667,7 +728,9 @@ export default function SolutionFinder(props: Props) {
     return (
         <div
             className={
-                "ogsf" + (theme === "dark" ? " ogsf--dark" : "") + (still ? " ogsf-still" : "")
+                "ogsf" +
+                (theme === "dark" ? " ogsf--dark" : theme === "glow" ? " ogsf--glow" : "") +
+                (still ? " ogsf-still" : "")
             }
             style={
                 {
