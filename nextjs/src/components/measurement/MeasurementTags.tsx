@@ -18,7 +18,8 @@ export function MeasurementHead() {
       {GTM_LOADER && <script dangerouslySetInnerHTML={{ __html: GTM_LOADER }} />}
       {GA4_MEASUREMENT_ID && (
         <>
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`} />
+          {/* First-party through Google tag gateway, see proxy.ts. */}
+          <script async src={`/metrics?id=${GA4_MEASUREMENT_ID}`} />
           <script dangerouslySetInnerHTML={{ __html: GTAG_INIT }} />
         </>
       )}
