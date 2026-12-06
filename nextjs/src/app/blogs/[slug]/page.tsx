@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Page from "@/components/shell/Page";
 import PostView from "@/components/blog/PostView";
 import { getMorePosts, getPost, getPosts } from "@/lib/blog";
+import ogBlogSlugs from "@/content/og-blog-slugs.json";
 
 // Every known post is prerendered; a post published in HubSpot after the build renders on first
 // request and is then cached. Pages (and the HubSpot fetch behind them) refresh every 5 minutes.
@@ -20,7 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   // Deliberately "<title> | OG Labs", not Framer's leftover "- Cypher - AI-Powered Solutions…".
   const title = `${post.title} | OG Labs`;
-  const images = post.cover ? [post.cover] : undefined;
+  // Link preview: the post's photo with the OG Labs logo, made by scripts/og-blog.sh (1200x630,
+  // public/og/blog-<slug>.jpg). A post without one yet falls back to its own cover.
+  const ogImage = ogBlogSlugs.includes(post.slug) ? `/og/blog-${post.slug}.jpg` : undefined;
+  const images = ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: post.coverAlt || post.title }] : post.cover ? [post.cover] : undefined;
   return {
     title,
     description: post.description,
