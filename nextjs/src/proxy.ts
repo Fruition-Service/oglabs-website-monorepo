@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/* Google tag gateway for advertisers (6 Dec 2026). gtag.js and the GA4 hits it sends go
-   through oglabs.io/metrics instead of googletagmanager.com, so ad blockers that stop Google's
+/* Google tag gateway for advertisers (6 Dec 2026). The GTM container, gtag.js and the hits
+   they send go through oglabs.io/metrics instead of googletagmanager.com, so ad blockers that stop Google's
    domains let them through. Forward /metrics/* untouched to <tag id>.fps.goog and pass the
-   visitor's approximate location, which Google would otherwise read from Vercel's IP. The tag
-   id must match GA4_MEASUREMENT_ID in lib/measurement.ts. */
-const TAG_GATEWAY = "https://g-zwj474h2w0.fps.goog";
+   visitor's approximate location, which Google would otherwise read from Vercel's IP. The
+   upstream is the GTM container's (GTM_CONTAINER_ID in lib/measurement.ts); it also serves
+   the GA4 and Ads tags the container loads. */
+const TAG_GATEWAY = "https://gtm-5mjx4hvv.fps.goog";
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
