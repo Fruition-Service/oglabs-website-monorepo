@@ -115,7 +115,7 @@ function onEnterOrSpace(e: KeyboardEvent, fn: () => void) {
   }
 }
 
-function Accordion({ question, answer }: { question: string; answer: string }) {
+function Accordion({ question, answer, closingText = PLACEHOLDER }: { question: string; answer: string; closingText?: string }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // answer element present (open or closing)
   const card = useRef<HTMLDivElement>(null);
@@ -216,7 +216,7 @@ function Accordion({ question, answer }: { question: string; answer: string }) {
       </div>
       {mounted && (
         <div ref={ans} className={`${s.answer} ${open ? s.answerOpen : s.answerClosing}`} data-framer-name="Answer">
-          <p className={`p-knz921 ${s.answerText}`}>{open ? answer : PLACEHOLDER}</p>
+          <p className={`p-knz921 ${s.answerText}`}>{open ? answer : closingText}</p>
         </div>
       )}
     </div>
@@ -269,6 +269,22 @@ export default function FaqAccordions() {
         // Accordion appear: { opacity 0, y 24 } -> rest, spring 500/100, delay 0, threshold .5
         <Appear key={i} from={ENTER_RISE} transition={spring(0)} className={s.item}>
           <Accordion question={item.q} answer={item.a} />
+        </Appear>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The same accordions without the HubSpot / ClickUp toggle, for one set of questions (the FAQ blocks
+ * on the service, industry and region pages). The answer keeps its own text while it closes.
+ */
+export function FaqList({ items }: { items: QA[] }) {
+  return (
+    <div className={s.root}>
+      {items.map((item, i) => (
+        <Appear key={i} from={ENTER_RISE} transition={spring(0)} className={s.item}>
+          <Accordion question={item.q} answer={item.a} closingText={item.a} />
         </Appear>
       ))}
     </div>

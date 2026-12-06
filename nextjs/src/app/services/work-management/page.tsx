@@ -96,7 +96,7 @@ const content: ServiceContent = {
       },
     },
     {
-      kind: "list",
+      kind: "faq",
       bg: "gray",
       padX: 48,
       gap: 40,

@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { ServiceContent, ServiceGrid, ServiceHeading, ServiceItem, ServiceSection, CardTone } from "./types";
+import FaqSection from "@/components/landing/FaqSection";
 import s from "./ServiceTemplate.module.css";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
@@ -88,7 +89,7 @@ function Grid({ grid }: { grid: ServiceGrid }) {
   const bg = grid.bg === "white" ? s.bgWhite : s.bgNone;
   if (grid.type === "masonry") {
     return (
-      <div className={cx(s.masonry, bg)} style={{ gridTemplateColumns: `repeat(${grid.columns.length}, 1fr)` }}>
+      <div className={cx(s.masonry, bg)} style={{ "--cols": grid.columns.length } as CSSProperties}>
         {grid.columns.map((col, i) => (
           <div key={i} className={s.masonryColumn}>
             {col.map((item) => (
@@ -109,6 +110,9 @@ function Grid({ grid }: { grid: ServiceGrid }) {
 }
 
 function Section({ section }: { section: ServiceSection }) {
+  if (section.kind === "faq") {
+    return <FaqSection title={section.heading?.text ?? "FAQs"} items={section.rows.map((r) => ({ q: r.title, a: r.body }))} />;
+  }
   const style: CSSProperties = { gap: section.gap, maxWidth: section.maxWidth ?? undefined };
   return (
     <div

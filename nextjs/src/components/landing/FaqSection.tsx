@@ -1,22 +1,44 @@
-import Text from "./Text";
-import type { FaqItem } from "./types";
-import styles from "./FaqSection.module.css";
+import Button from "@/components/ui/Button";
+import { WordsAppear } from "@/components/home/Appear";
+import { FaqList } from "@/components/home/faq/FaqAccordions";
+import home from "@/components/home/Faq.module.css";
+import type { FaqItem, Txt } from "./types";
 
-// Grey "Working with OG Labs ..." / "... FAQs" block: a heading over a static list of question and
-// answer rows separated by hairlines (no accordion on Framer).
-//   fullBleed  the section has no 1440px max-width (construction).
-export default function FaqSection({ title, items, fullBleed }: { title: string; items: FaqItem[]; fullBleed?: boolean }) {
+const plain = (t: Txt) => (typeof t === "string" ? t : t.text);
+
+// FAQ block of the service, industry and region pages, in the home page's FAQ format: the heading
+// (last word in grey) with the "Ask a question" button on the left, the accordions on the right.
+// Shares the home section's CSS (components/home/Faq.module.css) and its Accordion.
+export default function FaqSection({ title, items }: { title: string; items: FaqItem[] }) {
+  const words = title.trim().split(" ");
+  const last = words.pop() ?? "";
   return (
-    <div className={`${styles.section} ${fullBleed ? styles.fullBleed : ""}`}>
-      <Text value={title} preset="1o4nxrd" as="h2" />
-      <div className={styles.list}>
-        {items.map((it, i) => (
-          <div key={i} className={styles.item}>
-            <Text value={it.q} preset="2rl9ro" />
-            <Text value={it.a} preset="knz921" />
+    <section className={home.section} data-section="FAQ">
+      <div className={home.container}>
+        <div className={home.heading}>
+          <div className={home.title}>
+            <WordsAppear
+              as="h2"
+              className={`p-1o4nxrd ${home.h2}`}
+              runs={[
+                ...(words.length ? [{ text: words.join(" ") }] : []),
+                { text: last, style: { color: "var(--token-ead00dcb-2b22-4edd-af15-9859b50e46de, rgba(0, 0, 0, 0.64))" } },
+              ]}
+            />
           </div>
-        ))}
+          <div className={home.button}>
+            <Button
+              variant={{ desktop: "Base", tablet: "Base Mobile", phone: "Base Mobile" }}
+              text="Ask a question"
+              href="/contact"
+              icon
+            />
+          </div>
+        </div>
+        <div className={home.faq}>
+          <FaqList items={items.map((it) => ({ q: plain(it.q), a: plain(it.a) }))} />
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -78,7 +78,7 @@ export default function IndustriesConstructionPage() {
         cards={whereWeHelp}
         card={{ tone: "white", pad: 32 }}
       />
-      <FaqSection title="Construction digitalisation FAQs" items={constructionDigitalisationFaqs} fullBleed />
+      <FaqSection title="Construction digitalisation FAQs" items={constructionDigitalisationFaqs} />
       <PillLinks groups={[["/services/hubspot", "/services/clickup", "/services/advanced-integrations"]]} />
       <CtaBand
         title="Ready to transform your construction operations?"
