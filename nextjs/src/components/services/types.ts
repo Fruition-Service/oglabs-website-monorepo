@@ -18,7 +18,7 @@ export type CardTone = "gray" | "white";
 export type ServiceGrid =
   /** Framer stack grid: `repeat(cols, minmax(min, 1fr))`, full width. */
   | { type: "auto"; cols: number; min: number; bg: "white" | "none"; tone: CardTone; items: ServiceItem[] }
-  /** Framer masonry grid: fixed 1152px wide, one flex column per entry (overflows on tablet/phone). */
+  /** Masonry grid: one flex column per entry, full width (one column on phone). */
   | { type: "masonry"; bg: "white" | "none"; tone: CardTone; columns: ServiceItem[][] };
 
 export type ServiceHeading = {
@@ -42,7 +42,9 @@ type SectionFrame = {
 
 export type ServiceSection =
   | (SectionFrame & { kind: "grid"; grid: ServiceGrid })
-  | (SectionFrame & { kind: "list"; rows: ServiceItem[] });
+  | (SectionFrame & { kind: "list"; rows: ServiceItem[] })
+  /** Rendered in the home page's FAQ format (heading + button, accordions); only heading.text is used. */
+  | (SectionFrame & { kind: "faq"; rows: ServiceItem[] });
 
 export type ServiceContent = {
   hero: {

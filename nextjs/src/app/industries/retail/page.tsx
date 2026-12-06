@@ -81,7 +81,7 @@ export default function IndustriesRetailPage() {
         cards={whereWeHelp}
         card={{ tone: "white", pad: 32 }}
       />
-      <FaqSection title="Retail digitalisation FAQs" items={retailFaqs} fullBleed />
+      <FaqSection title="Retail digitalisation FAQs" items={retailFaqs} />
       <PillLinks groups={[["/services/hubspot", "/services/clickup", "/services/advanced-integrations"]]} />
       <CtaBand
         title="Ready to connect your retail operations?"

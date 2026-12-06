@@ -81,7 +81,7 @@ export default function IndustriesEducationPage() {
         cards={whereWeHelp}
         card={{ tone: "white", pad: 32 }}
       />
-      <FaqSection title="Education digitalisation FAQs" items={educationFaqs} fullBleed />
+      <FaqSection title="Education digitalisation FAQs" items={educationFaqs} />
       <PillLinks groups={[["/services/hubspot", "/services/clickup", "/services/ai-workflows"]]} />
       <CtaBand
         title="Ready to modernise admissions and operations?"

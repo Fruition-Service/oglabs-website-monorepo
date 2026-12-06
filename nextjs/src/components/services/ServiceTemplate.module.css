@@ -196,11 +196,13 @@
   background-color: #0000;
 }
 
+/* Framer had a fixed 1152px width here, so the cards never reached the edges of the section. */
 .masonry {
   display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 24px;
   flex: none;
-  width: 1152px;
+  width: 100%;
   height: min-content;
   padding: 0;
   position: relative;
@@ -259,6 +261,11 @@
 .card::after,
 .stripLink::after {
   border-width: 1px;
+}
+
+.card .fit {
+  max-width: 100%;
+  white-space: pre-wrap;
 }
 
 .cardGray {
@@ -375,5 +382,9 @@
 @media (max-width: 809.98px) {
   .h1 {
     font-size: 48px;
+  }
+
+  .masonry {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

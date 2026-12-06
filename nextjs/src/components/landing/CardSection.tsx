@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Text from "./Text";
 import type { Card } from "./types";
 import styles from "./CardSection.module.css";
@@ -5,8 +6,8 @@ import styles from "./CardSection.module.css";
 // A section heading (+ optional intro line) over a set of bordered cards.
 //   grid     Framer "Grid" stack: `cols` columns of minmax(min, 1fr), cards vertically centred
 //            per row (a phone shows the desktop grid overflowing, as on Framer).
-//   masonry  Framer masonry ("columnMasonryLayoutEnabled"): a fixed 1152px grid of columns that
-//            stack their cards; pass the cards already split into columns, in Framer's order.
+//   masonry  Framer masonry ("columnMasonryLayoutEnabled"): a full-width grid of columns that
+//            stack their cards (one column on phone); pass the cards already split into columns.
 //   grouped  the heading sits in its own column wrapper (16px gap to the intro).
 //   tone     section background; card.tone / card.pad / card.fit style the cards
 //            (fit = width: min-content, for cards whose text boxes have a fixed width).
@@ -54,7 +55,7 @@ export default function CardSection(props: CardSectionProps) {
         heading
       )}
       {"masonry" in props ? (
-        <div className={styles.masonry} style={{ gridTemplateColumns: `repeat(${props.masonry.length}, 1fr)` }}>
+        <div className={styles.masonry} style={{ "--cols": props.masonry.length } as CSSProperties}>
           {props.masonry.map((col, i) => (
             <div key={i} className={styles.column}>
               {col.map((c, j) => (

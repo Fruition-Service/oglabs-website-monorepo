@@ -47,12 +47,14 @@
   height: min-content;
 }
 
+/* Framer had a fixed 1152px width here, so the cards never reached the edges of the section. */
 .masonry {
   position: relative;
   flex: none;
   display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 24px;
-  width: 1152px;
+  width: 100%;
   height: min-content;
 }
 
@@ -103,4 +105,10 @@
 
 .fit {
   width: min-content;
+}
+
+@media (max-width: 809.98px) {
+  .masonry {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
