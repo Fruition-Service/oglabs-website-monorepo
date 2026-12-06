@@ -35,6 +35,10 @@ npm run build
 - Blog, third source: the content portal at `/internal` (rewritten to Vercel project `oglabs-content`,
   the `oglabs` build of `Kelin-Studio/kelin-content`). Its posts come from `src/lib/pipeline.ts`; a feed
   failure must never throw. `/internal`, `/api/internal`, `/blog-media` and `/content-assets` belong to it.
+- Blog link previews: each post's og:image is `nextjs/public/og/blog-<slug>.jpg` (the post's photo, 1200x630, OG Labs
+  logo top left). For a new post run `nextjs/scripts/og-blog.sh <slug> <photo path or URL>` (needs local Chrome and
+  `~/Images/Logos/_tools/og_blog.py`) and commit the JPEG plus `nextjs/src/content/og-blog-slugs.json`. Until then a
+  post falls back to its own cover.
 - Forms post to HubSpot form 8b0a9d02 (fields: firstname, lastname, email, company (required), phone,
   website_form_submission). The footer newsletter still posts to the Framer forms endpoint.
 
