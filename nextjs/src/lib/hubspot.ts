@@ -19,6 +19,7 @@
 // Every request is cached by Next for 5 minutes under the "blog" tag, so a newly published HubSpot
 // post appears within 5 minutes without a redeploy (`revalidateTag("blog")` forces it sooner).
 // Nothing here ever writes to HubSpot.
+import { MOVED_TO_FRUITION } from "@/content/moved-posts";
 import type { Post } from "./blog-types";
 
 const API = "https://api.hubapi.com/cms/v3/blogs";
@@ -65,7 +66,9 @@ export type HubSpotBlogPost = Omit<Post, "category" | "featured" | "authorPositi
  */
 export function blockedSlugs(): string[] {
   const raw = process.env.BLOG_BLOCKED_SLUGS ?? "three-hubspot-habits-that-keep-your-crm-trustworthy";
-  return raw.split(",").map((s) => s.split("/").filter(Boolean).pop()?.trim().toLowerCase() ?? "").filter(Boolean);
+  const env = raw.split(",").map((s) => s.split("/").filter(Boolean).pop()?.trim().toLowerCase() ?? "").filter(Boolean);
+  // The Fruition-only posts stay blocked even when BLOG_BLOCKED_SLUGS overrides the default above.
+  return [...env, ...MOVED_TO_FRUITION];
 }
 
 async function hubspotGet<T>(url: URL, token: string): Promise<T> {
