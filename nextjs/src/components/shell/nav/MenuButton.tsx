@@ -15,7 +15,7 @@ export default function MenuButton({ open, onClick }: { open: boolean; onClick: 
       role="button"
       tabIndex={0}
       aria-expanded={open}
-      aria-label={open ? "Close menu" : "Open menu"}
+      aria-label={open ? "Close" : "Menu"}
       data-framer-name={open ? "Open" : "Closed"}
       onClick={onClick}
       onKeyDown={(e) => {

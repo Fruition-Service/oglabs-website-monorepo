@@ -127,7 +127,7 @@ export default function Navigation() {
             </div>
           </div>
         </div>
-        <div ref={panel} className={`${s.panel} ${BORDER}${open ? ` ${s.panelOpen}` : ""}`} data-framer-name="Tablet / Mobile Links" aria-hidden={!open}>
+        <div ref={panel} className={`${s.panel} ${BORDER}${open ? ` ${s.panelOpen}` : ""}`} data-framer-name="Tablet / Mobile Links" aria-hidden={!open} inert={!open}>
           <div className={s.panelLinks} data-framer-name="Links">
             {PANEL_LINKS.map((l) => (
               <div key={l.text} className={s.btnBox} data-framer-name={l.text}>

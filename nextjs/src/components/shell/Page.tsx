@@ -9,7 +9,8 @@ export default function Page({ children, footer = "full" }: { children: React.Re
   return (
     <div className="page">
       <Navigation />
-      {children}
+      {/* display: contents keeps the sections in the same flex flow as before; main only adds the landmark */}
+      <main style={{ display: "contents" }}>{children}</main>
       <Footer variant={footer} />
       <Grain />
     </div>

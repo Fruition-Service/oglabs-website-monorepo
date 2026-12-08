@@ -38,9 +38,10 @@ export default function NavLink({ text, href, variant = "Desktop", hover, onClic
   };
   if (!href) {
     return (
-      <a tabIndex={0} {...common}>
+      /* Not an <a>: an anchor with no href is not crawlable (Lighthouse SEO). Same box, same classes. */
+      <div role="button" tabIndex={0} {...(common as object)}>
         {inner}
-      </a>
+      </div>
     );
   }
   return (

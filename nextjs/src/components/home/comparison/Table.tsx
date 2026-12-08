@@ -197,7 +197,7 @@ export default function ComparisonTable() {
             <Rows />
             <div className={s.carouselSlot}>
               <section className={s.carousel}>
-                <ul className={s.track} data-show-scrollbar="true" aria-atomic="false" aria-live="polite">
+                <ul className={s.track} tabIndex={0} aria-label="Comparison columns" data-show-scrollbar="true" aria-atomic="false" aria-live="polite">
                   {SCROLLING.map((c, i) => (
                     <li key={c.title} className={s.slide} aria-label={`${i + 1} of 3`}>
                       <div className={s.slideCol} data-framer-name={`Column ${i + 1}`}>
