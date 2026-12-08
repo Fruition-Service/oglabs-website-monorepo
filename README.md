@@ -1,3 +1,9 @@
+<!-- ez-banner:start -->
+<p align="center">
+  <a href="https://fruitionservices.io"><img src=".github/assets/banner.png" alt="Oglabs Website Monorepo, by Fruition" width="100%"></a>
+</p>
+<!-- ez-banner:end -->
+
 # oglabs-website-monorepo
 
 The website for **OG Labs**, live at **https://oglabs.io**.
@@ -97,3 +103,20 @@ still at the repo root for that.
 | `framer-hubspot-sync` (Cloudflare Worker) | No longer needed: copied HubSpot posts into Framer for the mirror |
 | `oglabs-framer-poller` (Cloudflare Worker) | No longer needed: triggered the mirror sync after a Framer publish |
 | `oglabs-solution-hero` | Framer version of the Solution Finder; the site now uses its own port in `nextjs/src/components/home/finder/` |
+
+<!-- ez-footer:start -->
+---
+
+<p align="center">
+  <a href="https://fruitionservices.io"><img src=".github/assets/footer.png" alt="Fruition" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://fruitionservices.io">Website</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Fruition-Service">GitHub</a>
+</p>
+
+<p align="center">
+  <sub>Built by <a href="https://fruitionservices.io">Fruition</a>.</sub>
+</p>
+<!-- ez-footer:end -->
