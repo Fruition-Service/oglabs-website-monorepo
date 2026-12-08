@@ -57,10 +57,10 @@ export async function POST(req: Request) {
 
   if (Array.isArray(body)) {
     if (!body.length || body.length > MAX_BATCH) return rpcError(-32600, "Invalid Request", 400);
-    const replies = body.map((m) => handleMessage(m)).filter((r): r is RpcResponse => r !== null);
+    const replies = (await Promise.all(body.map((m) => handleMessage(m)))).filter((r): r is RpcResponse => r !== null);
     return replies.length ? json(replies) : new Response(null, { status: 202, headers: CORS });
   }
 
-  const reply = handleMessage(body);
+  const reply = await handleMessage(body);
   return reply ? json(reply) : new Response(null, { status: 202, headers: CORS });
 }

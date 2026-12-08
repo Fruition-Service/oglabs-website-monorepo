@@ -11,7 +11,7 @@ export const SERVER_INFO = {
 };
 
 export const DESCRIPTION =
-  "Read-only public information about OG Labs, a HubSpot, ClickUp and AI automation partner for businesses in Australia, New Zealand and Southeast Asia: services, industries, regions, pricing, partnerships, case studies, FAQs and contact details.";
+  "Read-only public information about OG Labs, a HubSpot, ClickUp and AI automation partner for businesses in Australia, New Zealand and Southeast Asia: services, industries, regions, pricing, partnerships, case studies, blog posts, FAQs and contact details.";
 
 export const INSTRUCTIONS =
   `${DESCRIPTION} Use the page URL on each result as the source. Prices are for reference only, not quotes. ` +

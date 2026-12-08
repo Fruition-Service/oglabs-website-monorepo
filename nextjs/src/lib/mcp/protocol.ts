@@ -15,7 +15,7 @@ const ok = (id: Id, result: unknown): RpcResponse => ({ jsonrpc: "2.0", id, resu
 const fail = (id: Id, code: number, message: string): RpcResponse => ({ jsonrpc: "2.0", id, error: { code, message } });
 
 /** One JSON-RPC message. Returns null for a notification (no id), which the transport answers 202. */
-export function handleMessage(msg: unknown): RpcResponse | null {
+export async function handleMessage(msg: unknown): Promise<RpcResponse | null> {
   if (!msg || typeof msg !== "object" || Array.isArray(msg)) return fail(null, -32600, "Invalid Request");
   const m = msg as RpcRequest;
   const hasId = m.id !== undefined && m.id !== null;
@@ -45,7 +45,7 @@ export function handleMessage(msg: unknown): RpcResponse | null {
       const name = typeof params.name === "string" ? params.name : "";
       const args = params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? (params.arguments as Record<string, unknown>) : {};
       if (!TOOLS.some((t) => t.name === name)) return fail(id, -32602, `Unknown tool: ${name || "(none)"}`);
-      return ok(id, callTool(name, args));
+      return ok(id, await callTool(name, args));
     }
     case "resources/list":
       return ok(id, { resources: [] });
