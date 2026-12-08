@@ -1,5 +1,11 @@
 # OG Labs website
 
+> **RETIRED 8 Dec 2026.** OG Labs is no longer a brand. The Cloudflare Worker `oglabs-vercel-proxy`
+> now 301s every oglabs.io and www.oglabs.io URL (and orangegrowth.io, via oglabs.io) to
+> https://www.fruitionservices.io/hubspot-consulting. The site below is no longer served. Do not
+> build on it. The Vercel project `oglabs-content` (content portal and daily cron) is paused. To
+> bring the site back, redeploy the proxy from the git history before this note.
+
 oglabs.io is served by the **Next.js 16 app in `nextjs/`** (cut over 14 Oct 2026): Cloudflare
 Worker `oglabs.io` → Vercel project `oglabs-website` (Kelin Studio team, Root Directory `nextjs`,
 framework Next.js) → `oglabs-website.vercel.app`. Every push to `main` builds and deploys it.
