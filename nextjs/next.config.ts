@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { FRUITION_POST_ORIGIN, MOVED_TO_FRUITION } from "./src/content/moved-posts";
 
 // The OG Labs content portal: the oglabs build of Kelin-Studio/kelin-content (Vercel project
 // oglabs-content, Kelin Studio team). Its pages, sign-in API, uploaded images and assets are
@@ -14,6 +15,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/:path*.html", destination: "/:path*", permanent: true },
+      // Articles that now live on fruitionservices.io only (duplicate content across the two sites).
+      ...MOVED_TO_FRUITION.map((slug) => ({
+        source: `/blogs/${slug}`,
+        destination: `${FRUITION_POST_ORIGIN}/${slug}`,
+        permanent: true,
+      })),
     ];
   },
   async rewrites() {
