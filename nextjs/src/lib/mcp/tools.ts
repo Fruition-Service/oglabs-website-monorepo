@@ -1,4 +1,5 @@
-// The read-only tools. Everything they return comes from data.ts (public pages only).
+// The read-only tools. They return data.ts (public pages only), and the blog list the site itself shows.
+import { getPosts } from "@/lib/blog";
 import { CAREERS, CASE_STUDIES, COMPANY, CONTACT, HOME_FAQS, INDUSTRIES, PARTNERSHIPS, PRICING, REGIONS, SERVICES, type Faq, type Page } from "./data";
 
 type Args = Record<string, unknown>;
@@ -50,7 +51,7 @@ const FAQS: FaqRow[] = [
 ];
 const FAQ_TOPICS = [...new Set(FAQS.map((f) => f.topic))];
 
-type Tool = { name: string; title: string; description: string; inputSchema: Schema; annotations: typeof READ_ONLY; run: (args: Args) => Record<string, unknown> };
+type Tool = { name: string; title: string; description: string; inputSchema: Schema; annotations: typeof READ_ONLY; run: (args: Args) => Record<string, unknown> | Promise<Record<string, unknown>> };
 
 const tool = (name: string, title: string, description: string, inputSchema: Schema, run: Tool["run"]): Tool => ({
   name,
@@ -135,6 +136,27 @@ export const TOOLS: Tool[] = [
     () => ({ case_studies: { ...CASE_STUDIES, url: abs(CASE_STUDIES.url) } }),
   ),
   tool(
+    "get_blog_posts",
+    "Blog posts",
+    "Titles, summaries, categories, dates and links of the articles on the OG Labs blog, newest first. Read the full article at its link.",
+    schema({
+      query: { type: "string", description: "Words to look for in the title, summary or category." },
+      limit: { type: "integer", minimum: 1, maximum: 50, description: "How many to return. Default 10." },
+    }),
+    async (args) => {
+      const limit = typeof args.limit === "number" && Number.isFinite(args.limit) ? Math.min(50, Math.max(1, Math.floor(args.limit))) : 10;
+      const posts = (await getPosts()).map((p) => ({
+        title: p.title,
+        summary: p.description,
+        category: p.category,
+        published: p.publishedAt.slice(0, 10),
+        url: `${SITE}/blogs/${p.slug}`,
+      }));
+      const found = search(posts, text(args, "query"), (p) => `${p.title} ${p.summary} ${p.category}`);
+      return { total: found.length, posts: found.slice(0, limit), blog_url: `${SITE}/blogs` };
+    },
+  ),
+  tool(
     "get_faqs",
     "Frequently asked questions",
     "Questions and answers published on oglabs.io about HubSpot, ClickUp, AI automation, integrations, industries, regions and partnerships.",
@@ -166,11 +188,11 @@ export const TOOLS: Tool[] = [
 
 export type ToolResult = { content: { type: "text"; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean };
 
-export function callTool(name: string, args: Args): ToolResult {
+export async function callTool(name: string, args: Args): Promise<ToolResult> {
   const found = TOOLS.find((t) => t.name === name);
   try {
     if (!found) throw new UserError(`Unknown tool: ${name}`);
-    const result = found.run(args);
+    const result = await found.run(args);
     return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
   } catch (error) {
     const message = error instanceof UserError ? error.message : `Something went wrong. Email ${CONTACT.email}.`;
