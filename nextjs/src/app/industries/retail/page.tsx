@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,12 +10,11 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  title: "Retail CRM & Automation Partner APAC | OG Labs",
-  description:
-    "OG Labs helps retailers and ecommerce brands across Australia, New Zealand and Southeast Asia connect store, online and customer data with HubSpot, ClickUp and automation.",
-  alternates: { canonical: "/industries/retail" },
-};
+const TITLE = "Retail CRM & Automation Partner APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs helps retailers and ecommerce brands in Australia, New Zealand and Southeast Asia connect store, online and customer data with HubSpot and ClickUp.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/industries/retail" });
 
 // Not a Framer page: added after the migration on the industry template (same sections and
 // components as /industries/construction).
@@ -48,6 +50,7 @@ const retailFaqs: FaqItem[] = [
 export default function IndustriesRetailPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/industries/retail" name={TITLE} crumb={"Retail"} description={DESCRIPTION} extra={[service({ path: "/industries/retail", name: "Retail CRM and automation", serviceType: "CRM and workflow automation for retail", description: DESCRIPTION })]} />
       <Hero
         layout="industry"
         badge="For retail"

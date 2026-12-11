@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  title: "ClickUp Implementation Partner Australia | OG Labs",
-  description:
-    "Certified ClickUp partner for Australian, NZ and SEA teams. Workspace architecture, automations, dashboards and training. Purpose-built for construction, manufacturing and professional services.",
-  alternates: { canonical: "/services/clickup" },
-};
+const TITLE = "ClickUp Implementation Partner Australia | OG Labs";
+const DESCRIPTION =
+  "Certified ClickUp partner for Australian, NZ and SEA teams. Workspace architecture, automations, dashboards and training, set up around how you deliver.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/clickup" });
 
 // Framer route /services/clickup (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -189,6 +191,7 @@ const content: ServiceContent = {
 export default function ServicesClickupPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/clickup" name={TITLE} crumb={"ClickUp"} description={DESCRIPTION} extra={[service({ path: "/services/clickup", name: "ClickUp implementation", serviceType: "ClickUp implementation and work management consulting", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

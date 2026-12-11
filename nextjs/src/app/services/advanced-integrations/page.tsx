@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  title: "Advanced System Integrations APAC | Make & n8n | OG Labs",
-  description:
-    "OG Labs connects your entire stack using Make, n8n and custom APIs. CRM to ERP, project management to finance, with reliable two-way data flow across APAC businesses.",
-  alternates: { canonical: "/services/advanced-integrations" },
-};
+const TITLE = "Advanced System Integrations APAC | Make & n8n | OG Labs";
+const DESCRIPTION =
+  "OG Labs connects your stack with Make, n8n and custom APIs: CRM to ERP, projects to finance, with reliable two-way data flow for APAC businesses.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/advanced-integrations" });
 
 // Framer route /services/advanced-integrations (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -141,6 +143,7 @@ const content: ServiceContent = {
 export default function ServicesAdvancedIntegrationsPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/advanced-integrations" name={TITLE} crumb={"Integrations"} description={DESCRIPTION} extra={[service({ path: "/services/advanced-integrations", name: "Systems integration", serviceType: "Systems integration with Make, n8n and custom APIs", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

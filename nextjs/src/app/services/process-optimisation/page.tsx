@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  title: "Process Optimisation Consulting APAC | OG Labs",
-  description:
-    "OG Labs maps, redesigns and automates your business processes. Find the friction, remove it, measure the improvement. Serving APAC SMBs across construction, manufacturing and financial services.",
-  alternates: { canonical: "/services/process-optimisation" },
-};
+const TITLE = "Process Optimisation Consulting APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs maps, redesigns and automates your business processes for APAC SMBs: find the friction, remove it, then measure the improvement.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/process-optimisation" });
 
 // Framer route /services/process-optimisation (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -163,6 +165,7 @@ const content: ServiceContent = {
 export default function ServicesProcessOptimisationPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/process-optimisation" name={TITLE} crumb={"Process Optimisation"} description={DESCRIPTION} extra={[service({ path: "/services/process-optimisation", name: "Process optimisation", serviceType: "Business process optimisation and automation", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

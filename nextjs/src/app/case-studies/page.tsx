@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  title: "OG Labs | Case Studies | Digital Transformation Success Stories",
-  description:
-    "Real results from real businesses. Explore how OG Labs has helped SMBs across Australia, New Zealand, and Southeast Asia streamline operations, adopt HubSpot and ClickUp, and unlock growth through AI automation.",
-  alternates: { canonical: "/case-studies" },
-};
+const TITLE = "Case Studies | HubSpot, ClickUp & AI Results | OG Labs";
+const DESCRIPTION =
+  "How OG Labs helped construction, manufacturing and financial services firms across APAC save time and cut costs with HubSpot, ClickUp and automation.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/case-studies" });
 
 // Framer route /case-studies. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -47,6 +48,7 @@ const industriesWeHave: Card[][] = [
 export default function CaseStudiesPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/case-studies" name={TITLE} crumb={"Case Studies"} description={DESCRIPTION} type="CollectionPage" />
       <Hero
         layout="fixed"
         badge="CASE STUDIES"

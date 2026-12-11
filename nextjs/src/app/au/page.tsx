@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -6,9 +8,11 @@ import FaqSection from "@/components/landing/FaqSection";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/au" },
-};
+const TITLE = "HubSpot & ClickUp Partner Australia | OG Labs";
+const DESCRIPTION =
+  "HubSpot, ClickUp and AI automation for Australian SMBs in Sydney, Melbourne, Brisbane, Perth and beyond, with same-timezone support from OG Labs.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/au" });
 
 // Framer route /au. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -43,6 +47,7 @@ const workingWithOg: FaqItem[] = [
 export default function AuPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/au" name={TITLE} crumb={"Australia"} description={DESCRIPTION} />
       <Hero
         layout="region"
         badge="Australia"

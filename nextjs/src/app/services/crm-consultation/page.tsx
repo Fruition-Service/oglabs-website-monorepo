@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services/crm-consultation" },
-};
+const TITLE = "CRM Consulting for SMBs in APAC | OG Labs";
+const DESCRIPTION =
+  "Vendor-aware CRM consulting: we review your sales process and goals, recommend the right platform and tier, then implement it. HubSpot Solutions Partner.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/crm-consultation" });
 
 // Framer route /services/crm-consultation (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -136,6 +141,7 @@ const content: ServiceContent = {
 export default function ServicesCrmConsultationPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/crm-consultation" name={TITLE} crumb={"CRM Consultation"} description={DESCRIPTION} extra={[service({ path: "/services/crm-consultation", name: "CRM consultation", serviceType: "CRM selection and implementation consulting", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

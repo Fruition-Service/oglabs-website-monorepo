@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,9 +10,11 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/industries/manufacturing" },
-};
+const TITLE = "Manufacturing CRM & Automation Partner APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs connects production data with CRM, work management and automation so manufacturing SMBs across APAC share one live view of orders and stock.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/industries/manufacturing" });
 
 // Framer route /industries/manufacturing. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -55,6 +60,7 @@ const manufacturingDigitalisationFaqs: FaqItem[] = [
 export default function IndustriesManufacturingPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/industries/manufacturing" name={TITLE} crumb={"Manufacturing"} description={DESCRIPTION} extra={[service({ path: "/industries/manufacturing", name: "Manufacturing CRM and automation", serviceType: "CRM and workflow automation for manufacturing", description: DESCRIPTION })]} />
       <Hero
         layout="industry"
         badge="For manufacturing"

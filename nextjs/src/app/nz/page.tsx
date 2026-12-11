@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -6,9 +8,11 @@ import FaqSection from "@/components/landing/FaqSection";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/nz" },
-};
+const TITLE = "HubSpot & ClickUp Partner New Zealand | OG Labs";
+const DESCRIPTION =
+  "HubSpot implementation, ClickUp setup and AI automation for New Zealand businesses in Auckland, Wellington and Christchurch, in your timezone.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/nz" });
 
 // Framer route /nz. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -49,6 +53,7 @@ const workingWithOg: FaqItem[] = [
 export default function NzPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/nz" name={TITLE} crumb={"New Zealand"} description={DESCRIPTION} />
       <Hero
         layout="region"
         badge="New Zealand"

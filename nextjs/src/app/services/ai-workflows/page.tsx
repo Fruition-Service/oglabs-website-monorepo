@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services/ai-workflows" },
-};
+const TITLE = "AI Workflow Automation Consulting APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs designs AI workflows that handle multi-step decisions, pairing large language models with clear business rules so your automation stays dependable.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/ai-workflows" });
 
 // Framer route /services/ai-workflows (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -178,6 +183,7 @@ const content: ServiceContent = {
 export default function ServicesAiWorkflowsPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/ai-workflows" name={TITLE} crumb={"AI Workflows"} description={DESCRIPTION} extra={[service({ path: "/services/ai-workflows", name: "AI workflow automation", serviceType: "AI workflow design and automation", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );
