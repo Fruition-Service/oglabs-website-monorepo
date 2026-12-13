@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/home/Hero";
 import Clients from "@/components/home/Clients";
@@ -10,9 +11,9 @@ import Blog from "@/components/home/Blog";
 import Faq from "@/components/home/Faq";
 import shared from "@/components/home/shared.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/", {
   alternates: { canonical: "/" },
-};
+});
 
 // Framer route / (page module YBCchfXrqN). Sections in Framer's order; the three dashed dividers are
 // direct children of the page frame (two stacked before Blog, one before FAQ), exactly as in Framer.

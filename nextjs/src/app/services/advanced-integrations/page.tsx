@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/services/advanced-integrations", {
   title: "Advanced System Integrations APAC | Make & n8n | OG Labs",
   description:
     "OG Labs connects your entire stack using Make, n8n and custom APIs. CRM to ERP, project management to finance, with reliable two-way data flow across APAC businesses.",
   alternates: { canonical: "/services/advanced-integrations" },
-};
+});
 
 // Framer route /services/advanced-integrations (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {

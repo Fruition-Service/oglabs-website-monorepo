@@ -1,0 +1,33 @@
+{
+  "default": {
+    "title": "OG Labs",
+    "description": "Digital transformation partner for SMBs across Australia, New Zealand and Southeast Asia."
+  },
+  "pages": {
+    "/about": { "title": "About OG Labs", "description": "HubSpot and ClickUp expertise with AI-driven workflows, trusted by 100+ APAC SMBs." },
+    "/contact": { "title": "Talk to the OG Labs team", "description": "Ask questions, explore HubSpot or ClickUp use cases, or see how AI workflows can transform your business." },
+    "/blogs": { "title": "Blog", "description": "Practical guides and case studies on HubSpot, ClickUp, AI automation and digital transformation for SMBs." },
+    "/case-studies": { "title": "Case studies", "description": "Real results from real businesses across Australia, New Zealand and Southeast Asia." },
+    "/careers": { "title": "Careers", "description": "Join a remote-first APAC consultancy. We hire HubSpot specialists, ClickUp consultants and automation builders." },
+    "/partnerships": { "title": "Partner programme", "description": "Partner with OG Labs to grow across APAC. Referral, co-delivery and white-label services." },
+    "/au": { "title": "OG Labs in Australia", "description": "Local expertise and same-timezone support for SMBs in Sydney, Melbourne, Brisbane and Perth." },
+    "/nz": { "title": "OG Labs in New Zealand", "description": "HubSpot, ClickUp and AI automation for businesses in Auckland, Wellington and Christchurch." },
+    "/sg": { "title": "OG Labs in Singapore", "description": "One partner for multi-country teams across Singapore and Southeast Asia." },
+    "/industries/construction": { "title": "Construction", "description": "Systems that digitise the work that holds projects together, from tender and estimating to site operations." },
+    "/industries/manufacturing": { "title": "Manufacturing", "description": "Connect production data with your business systems so sales, operations and leadership see the same picture." },
+    "/industries/financial-services": { "title": "Financial services", "description": "Smooth client onboarding, dependable compliance tracking and relationship management that scales." },
+    "/industries/education": { "title": "Education", "description": "Enquiries, enrolments and operations on HubSpot, ClickUp and automation for schools and training providers." },
+    "/industries/retail": { "title": "Retail", "description": "Connect store, online and customer data with HubSpot, ClickUp and automation for retailers and ecommerce brands." },
+    "/services/ai-automation": { "title": "AI automation", "description": "AI automation with Make and n8n for APAC SMBs. Lead ops, document workflows, AI agents and data sync." },
+    "/services/ai-workflows": { "title": "AI workflows", "description": "Intelligent workflows that handle multi-step decisions, combining language models with explicit business rules." },
+    "/services/clickup": { "title": "ClickUp implementation", "description": "Certified ClickUp partner for Australian, NZ and SEA teams. Workspace architecture, automations and training." },
+    "/services/crm-consultation": { "title": "CRM consultation", "description": "Choose and implement the right CRM with strategic, vendor-aware guidance and no guesswork." },
+    "/services/hubspot": { "title": "HubSpot implementation", "description": "Certified HubSpot Solutions Partner for Australian, NZ and SEA SMBs. CRM setup, migration and training." },
+    "/services/process-optimisation": { "title": "Process optimisation", "description": "We map, redesign and automate your business processes. Find the friction, remove it, measure the result." },
+    "/services/work-management": { "title": "Work management", "description": "Work management systems with shared visibility, fewer manual handoffs and live project health for leadership." },
+    "/services/advanced-integrations": { "title": "Advanced integrations", "description": "Connect your stack with Make, n8n and custom APIs, with reliable two-way data flow." },
+    "/legal/terms-of-service": { "title": "Terms of service", "description": "" },
+    "/legal/privacy-policy": { "title": "Privacy policy", "description": "" },
+    "/legal/cookies-policy": { "title": "Cookies policy", "description": "" }
+  }
+}

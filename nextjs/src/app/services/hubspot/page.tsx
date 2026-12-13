@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/services/hubspot", {
   title: "HubSpot Implementation Partner Australia | OG Labs",
   description:
     "Certified HubSpot Solutions Partner for Australian, NZ and SEA SMBs. CRM implementation, migration, automation and training. Free consultation.",
   alternates: { canonical: "/services/hubspot" },
-};
+});
 
 // Framer route /services/hubspot (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {

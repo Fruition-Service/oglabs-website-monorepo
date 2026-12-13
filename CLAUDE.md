@@ -74,3 +74,18 @@ Every new page, route, deck or microsite ships with a proper link preview before
 - **Image:** 1200x630, under 300 KB (JPEG unless it needs transparency, or WhatsApp drops it), made for that page in its own brand and readable as a small thumbnail. The site-wide default image is only for pages that really are generic.
 - **Gated pages:** a page behind a password or login still gets a preview. Serve the tags on the gate page with HTTP 200 (crawlers drop the card on 401 or 403) and let the preview image load without the password. Keep figures, prices and terms out of a gated page's preview, since anyone with the link sees it.
 - **Check after deploy:** `curl -A "facebookexternalhit/1.1"` and `curl -A "WhatsApp/2.23"` on the live URL return 200 with the tags, and the `og:image` URL returns 200 `image/*`. Then paste the link into a chat or an Open Graph preview tool and look at the card.
+
+### Link-preview cards (the shared library layout)
+
+Every brand uses the same page card and blog card layout (library: `~/Images/Logos/OG Labs/og/`, tools `~/Images/Logos/_tools/og_page.py`
+and `og_blog.py`, needs local Chrome, images only).
+
+- **Home page:** keeps the landing card `/framer/P8iHxpyKOfKn6DzSxVROKs1xRI.png` (`OG_IMAGE` in `nextjs/src/lib/site.ts`). Nothing else uses it.
+- **Other pages:** `nextjs/src/content/og-pages.json` lists each path with its short card title and description; `nextjs/scripts/og-pages.sh`
+  draws `public/og/page-<slug>.jpg` from it (1200x630 JPEG, under 300 KB). A page's metadata is wrapped as
+  `withOgCard("/path", { ... })` from `src/lib/og.ts`, which adds the Open Graph and Twitter tags for its card.
+- **A path with no entry** (and any page that does not use `withOgCard`) gets `public/og/page-default.jpg`, the same template with the brand
+  line, never the landing card. `/us` has no content yet and is left on it on purpose.
+- **New page:** add the path to `og-pages.json`, run `nextjs/scripts/og-pages.sh` (renders only missing cards; `--all` redoes every card, or pass
+  paths), wrap the page's metadata in `withOgCard`, commit the JPEG. The script also lists sitemap routes that have no entry.
+- **Blog posts:** `nextjs/scripts/og-blog.sh <slug> <photo>` (unchanged).

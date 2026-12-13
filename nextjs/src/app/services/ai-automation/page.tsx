@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/services/ai-automation", {
   title: "AI Automation Agency Australia | Make & n8n Experts | OG Labs",
   description:
     "OG Labs builds AI automation using Make and n8n for APAC SMBs. Lead ops, document workflows, AI agents and data sync. Free automation audit included.",
   alternates: { canonical: "/services/ai-automation" },
-};
+});
 
 // Framer route /services/ai-automation (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {

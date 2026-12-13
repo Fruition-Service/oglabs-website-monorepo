@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,9 +8,9 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/industries/manufacturing", {
   alternates: { canonical: "/industries/manufacturing" },
-};
+});
 
 // Framer route /industries/manufacturing. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.

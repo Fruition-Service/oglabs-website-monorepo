@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card } from "@/components/landing/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/case-studies", {
   title: "OG Labs | Case Studies | Digital Transformation Success Stories",
   description:
     "Real results from real businesses. Explore how OG Labs has helped SMBs across Australia, New Zealand, and Southeast Asia streamline operations, adopt HubSpot and ClickUp, and unlock growth through AI automation.",
   alternates: { canonical: "/case-studies" },
-};
+});
 
 // Framer route /case-studies. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.

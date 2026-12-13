@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/services/ai-workflows", {
   alternates: { canonical: "/services/ai-workflows" },
-};
+});
 
 // Framer route /services/ai-workflows (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {

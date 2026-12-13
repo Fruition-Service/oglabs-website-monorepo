@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withOgCard } from "@/lib/og";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,12 +8,12 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOgCard("/industries/retail", {
   title: "Retail CRM & Automation Partner APAC | OG Labs",
   description:
     "OG Labs helps retailers and ecommerce brands across Australia, New Zealand and Southeast Asia connect store, online and customer data with HubSpot, ClickUp and automation.",
   alternates: { canonical: "/industries/retail" },
-};
+});
 
 // Not a Framer page: added after the migration on the industry template (same sections and
 // components as /industries/construction).
