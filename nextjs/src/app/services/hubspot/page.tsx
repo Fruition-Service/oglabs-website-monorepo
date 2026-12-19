@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  title: "HubSpot Implementation Partner Australia | OG Labs",
-  description:
-    "Certified HubSpot Solutions Partner for Australian, NZ and SEA SMBs. CRM implementation, migration, automation and training. Free consultation.",
-  alternates: { canonical: "/services/hubspot" },
-};
+const TITLE = "HubSpot Implementation Partner Australia | OG Labs";
+const DESCRIPTION =
+  "Certified HubSpot Solutions Partner for Australian, NZ and SEA SMBs. CRM implementation, migration, automation and training. Free consultation.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/hubspot" });
 
 // Framer route /services/hubspot (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -192,6 +194,7 @@ const content: ServiceContent = {
 export default function ServicesHubspotPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/hubspot" name={TITLE} crumb={"HubSpot"} description={DESCRIPTION} extra={[service({ path: "/services/hubspot", name: "HubSpot implementation", serviceType: "HubSpot implementation and CRM consulting", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

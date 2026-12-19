@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services/work-management" },
-};
+const TITLE = "Work Management Consulting APAC | ClickUp | OG Labs";
+const DESCRIPTION =
+  "OG Labs maps how work moves through your business, then builds a work management system with clear visibility, fewer handoffs and live project health.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/work-management" });
 
 // Framer route /services/work-management (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -136,6 +141,7 @@ const content: ServiceContent = {
 export default function ServicesWorkManagementPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/work-management" name={TITLE} crumb={"Work Management"} description={DESCRIPTION} extra={[service({ path: "/services/work-management", name: "Work management consulting", serviceType: "Work management system design and implementation", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

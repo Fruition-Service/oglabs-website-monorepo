@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,12 +10,11 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  title: "Education CRM & Automation Partner APAC | OG Labs",
-  description:
-    "OG Labs helps schools, universities, colleges and training providers across Australia, New Zealand and Southeast Asia run enquiries, enrolments and operations on HubSpot, ClickUp and automation.",
-  alternates: { canonical: "/industries/education" },
-};
+const TITLE = "Education CRM & Automation Partner APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs helps schools, universities and training providers in Australia, New Zealand and Southeast Asia run enquiries and enrolments on HubSpot and ClickUp.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/industries/education" });
 
 // Not a Framer page: added after the migration on the industry template (same sections and
 // components as /industries/construction).
@@ -48,6 +50,7 @@ const educationFaqs: FaqItem[] = [
 export default function IndustriesEducationPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/industries/education" name={TITLE} crumb={"Education"} description={DESCRIPTION} extra={[service({ path: "/industries/education", name: "Education CRM and automation", serviceType: "CRM and workflow automation for education", description: DESCRIPTION })]} />
       <Hero
         layout="industry"
         badge="For education"

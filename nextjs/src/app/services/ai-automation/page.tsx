@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import ServiceTemplate from "@/components/services/ServiceTemplate";
 import type { ServiceContent } from "@/components/services/types";
 
-export const metadata: Metadata = {
-  title: "AI Automation Agency Australia | Make & n8n Experts | OG Labs",
-  description:
-    "OG Labs builds AI automation using Make and n8n for APAC SMBs. Lead ops, document workflows, AI agents and data sync. Free automation audit included.",
-  alternates: { canonical: "/services/ai-automation" },
-};
+const TITLE = "AI Automation Agency Australia | Make & n8n | OG Labs";
+const DESCRIPTION =
+  "OG Labs builds AI automation using Make and n8n for APAC SMBs. Lead ops, document workflows, AI agents and data sync. Free automation audit included.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/services/ai-automation" });
 
 // Framer route /services/ai-automation (copy verbatim from the Framer publish, quirks included).
 const content: ServiceContent = {
@@ -210,6 +212,7 @@ const content: ServiceContent = {
 export default function ServicesAiAutomationPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/services/ai-automation" name={TITLE} crumb={"AI Automation"} description={DESCRIPTION} extra={[service({ path: "/services/ai-automation", name: "AI automation", serviceType: "AI automation with Make and n8n", description: DESCRIPTION })]} />
       <ServiceTemplate content={content} />
     </Page>
   );

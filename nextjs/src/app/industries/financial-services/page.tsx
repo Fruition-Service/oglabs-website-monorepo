@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,9 +10,11 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/industries/financial-services" },
-};
+const TITLE = "Financial Services CRM & Automation APAC | OG Labs";
+const DESCRIPTION =
+  "Client onboarding, compliance tracking and relationship management for financial services firms in APAC, on HubSpot, ClickUp and privacy-first automation.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/industries/financial-services" });
 
 // Framer route /industries/financial-services. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -51,6 +56,7 @@ const financialServicesDigitalisation: FaqItem[] = [
 export default function IndustriesFinancialServicesPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/industries/financial-services" name={TITLE} crumb={"Financial Services"} description={DESCRIPTION} extra={[service({ path: "/industries/financial-services", name: "Financial services CRM and automation", serviceType: "CRM and workflow automation for financial services", description: DESCRIPTION })]} />
       <Hero
         layout="industry"
         badge="For financial services"

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getPosts } from "@/lib/blog";
 
-// Every static Framer route plus every live blog post (legacy + HubSpot). Absolute oglabs.io URLs,
-// no trailing slashes. Regenerated with the blog data (5 minutes).
+// Every indexable static route plus every live blog post (legacy, HubSpot, content portal). Absolute
+// oglabs.io URLs, no trailing slashes except the home page. /us is left out while it has no content. Regenerated with the blog data (5 minutes).
 export const revalidate = 300;
 
 const STATIC_ROUTES = [
@@ -17,7 +17,6 @@ const STATIC_ROUTES = [
   "/au",
   "/nz",
   "/sg",
-  "/us",
   "/industries/construction",
   "/industries/manufacturing",
   "/industries/financial-services",
@@ -37,13 +36,14 @@ const STATIC_ROUTES = [
 ];
 
 function url(path: string): string {
-  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
   return [
     ...STATIC_ROUTES.map((path) => ({ url: url(path) })),
-    ...posts.map((p) => ({ url: url(`/blogs/${p.slug}`), lastModified: p.publishedAt })),
+    // HubSpot posts without a date carry a 1970 fallback; no lastmod beats a false one.
+    ...posts.map((p) => ({ url: url(`/blogs/${p.slug}`), ...(p.publishedAt && !p.publishedAt.startsWith("1970") ? { lastModified: p.publishedAt } : {}) })),
   ];
 }

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { service } from "@/lib/schema";
 import Page from "@/components/shell/Page";
 import Hero from "@/components/landing/Hero";
 import CardSection from "@/components/landing/CardSection";
@@ -7,9 +10,11 @@ import PillLinks from "@/components/landing/PillLinks";
 import CtaBand from "@/components/landing/CtaBand";
 import type { Card, FaqItem } from "@/components/landing/types";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/industries/construction" },
-};
+const TITLE = "Construction CRM & Automation Partner APAC | OG Labs";
+const DESCRIPTION =
+  "OG Labs helps construction firms in Australia, New Zealand and Southeast Asia digitise tenders, estimating and site operations with HubSpot and ClickUp.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/industries/construction" });
 
 // Framer route /industries/construction. Desktop-only Framer page (no tablet/phone layouts): narrower screens
 // show the desktop layout squeezed, overflowing where Framer overflows.
@@ -45,6 +50,7 @@ const constructionDigitalisationFaqs: FaqItem[] = [
 export default function IndustriesConstructionPage() {
   return (
     <Page footer="full">
+      <PageSchema path="/industries/construction" name={TITLE} crumb={"Construction"} description={DESCRIPTION} extra={[service({ path: "/industries/construction", name: "Construction CRM and automation", serviceType: "CRM and workflow automation for construction", description: DESCRIPTION })]} />
       <Hero
         layout="industry"
         badge="For construction"
